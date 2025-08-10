@@ -1,0 +1,24 @@
+<section class="max-w-5xl m-auto py-5">
+    <h2 class="text-2xl text-center m-10 playfair">Guest Favorites</h2>
+
+    <div class="grid gap-6 sm:grid-cols-2 md:grid-cols-3 m-4">
+        @for (hotel of hotels; track hotel.id) {
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+            <img [src]="hotel.imageUrl" alt="{{hotel.name}}" class="w-full h-60 object-cover">
+            <div class="p-4">
+                <h3 class="text-lg font-semibold">{{hotel.name}}</h3>
+                <p class="text-sm text-gray-500">{{hotel.location}}</p>
+                <p class="text-gray-600 mt-2">{{hotel.description | slice:0:40}}{{hotel.description.length > 40 ? '...' : ""}}</p>
+                <div class="mt-3 flex justify-between items-center">
+                    <span class="text-blue-600 font-bold">${{hotel.pricePerNight}}/night</span>
+                    <span class="text-yellow-500">★ {{hotel.rating}}</span>
+                </div>
+                <button
+                    class="bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-lg transition mt-3 text-white cursor-pointer font-semibold">Book
+                    Now</button>
+            </div>
+        </div>
+        }
+
+    </div>
+</section>
